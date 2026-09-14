@@ -7,7 +7,7 @@
 pixi run init
 ```
 
-## Incomporate updates changes to upstream fork
+## Incomporate forked repo with updates to template
 
 If you forked the `munch-group-project` rather than using it as template, you can incorporate changes/fixes made to `munch-group-project`.
 
