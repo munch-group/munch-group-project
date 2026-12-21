@@ -4,8 +4,9 @@ name: Render and Publish
 # as a workflow artifact: no gh-pages branch. Needs, once per repository,
 # Settings → Pages → Source: "GitHub Actions" (or:
 # gh api -X POST repos/OWNER/NAME/pages -f build_type=workflow).
-# A private repository's site is public unless the organization's plan
-# allows private Pages: leave Pages off until the results can be shown.
+# Private repositories skip it: their site would be public (unless the
+# organization's plan allows private Pages). It runs once the repository is
+# made public.
 
 on:
   push:
@@ -24,6 +25,7 @@ concurrency:
 
 jobs:
   build:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

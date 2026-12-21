@@ -1,7 +1,8 @@
 # [[ project_name ]]
 
-[[ description ]] An analysis project made from the munch-group project
-template: a gwf workflow of analysis modules (`analyses.yml`, git
+[[ description ]]
+
+An analysis project made from the munch-group project template: a gwf workflow of analysis modules (`analyses.yml`, git
 submodules in `modules/`), notebooks that analyse the results, and a Quarto
 site. README.md lists the layout and the daily commands.
 
@@ -26,5 +27,7 @@ site. README.md lists the layout and the daily commands.
   run. Do not start `gwf run` unless asked.
 - Releases: `pixi run release minor` commits the version; pushing main
   makes CI tag it. Never edit the version in pixi.toml by hand.
-- In a walls box: push with `walls push main`; `pixi run add-module NAME
+- Never push, tag or release: the repository's owner does. Give the
+  commands instead.
+- In a walls box: the owner pushes with `walls push main`; `pixi run add-module NAME
   --from PATH` adds a module from a local checkout.

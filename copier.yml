@@ -19,11 +19,10 @@ _envops:
 
 project_name:
   type: str
-  help: GitHub repository name (lowercase letters, digits, hyphens), e.g. baboon-admixture
+  help: GitHub repository name (letters, digits, hyphens), e.g. baboon-admixture
   default: "[[ _folder_name ]]"
   validator: >-
-    [% if not project_name or project_name != project_name | lower
-          or ' ' in project_name or '_' in project_name %]Use lowercase letters, digits and hyphens, e.g. my-project[% endif %]
+    [% if not project_name or ' ' in project_name or '/' in project_name %]Use letters, digits and hyphens, e.g. my-project[% endif %]
 
 description:
   type: str
