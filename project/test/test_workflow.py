@@ -31,7 +31,7 @@ def config():
     return yaml.safe_load((ROOT / "analyses.yml").read_text()) or {}
 
 
-@pytest.mark.parametrize("key", sorted((config().get("modules") or {})))
+@pytest.mark.parametrize("key", sorted(config().get("modules") or {}))
 def test_module_is_checked_out(key):
     path = ROOT / config()["modules"][key]["path"]
     assert path.is_dir() and any(path.glob("*_workflow.py")), (
