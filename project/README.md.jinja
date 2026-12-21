@@ -1,0 +1,66 @@
+# [[ project_name ]]
+
+[[ description ]]
+
+Site: <https://munch-group.github.io/[[ project_name ]]/>
+
+## Layout
+
+| Path | What |
+|:---|:---|
+| `analyses.yml` | the workflow: which analysis modules run, on what, with which settings |
+| `modules/` | the analysis modules, as git submodules at released versions |
+| `workflow.py`, `_gwfmodule.py`, `.gwfconf.json` | gwf entry point and helpers (from the template; do not edit) |
+| `steps/` | workflow outputs (not committed) |
+| `data/` | small input files that are committed |
+| `notebooks/` | analyses of the results: tables and figures |
+[% if slides %]| `slides/` | talks (reveal.js) |
+[% endif %][% if thesis %]| `thesis/` | the thesis (HTML on the site; PDF built locally) |
+[% endif %]| `pixi.toml`, `pixi.lock` | the environment (committed: it makes the project reproducible) |
+| `tools/` | scripts behind the pixi tasks (from the template) |
+
+## Getting started
+
+```bash
+git clone --recurse-submodules https://github.com/munch-group/[[ project_name ]].git
+cd [[ project_name ]]
+pixi install
+pixi run install-envs   # the modules' software
+pixi run test
+```
+
+## Daily routines
+
+| Task | Command |
+|:---|:---|
+| See what the workflow would do, and its state | `pixi run gwf status` |
+| Run it (on the cluster, from the front-end) | `pixi run gwf run` |
+| Add an analysis module | `pixi run add-module relate`, then a section in `analyses.yml` |
+| Update a module | `cd modules/NAME && git fetch --tags && git checkout vX.Y.Z`, then `pixi run gwf status` |
+| Add a package to the environment | `pixi add NAME` |
+| Rerun the notebooks | `pixi run notebooks` |
+| Render the site | `pixi run docs` (see `_book/index.html`) |
+| Check code | `pixi run lint` (and `pixi run format`), `pixi run test` |
+| Commit | `git add ...` then `pixi run commit` (a message written by Claude) or `git commit` |
+| Push | `git push` (in a walls box: `walls push main`) |
+| Mark a version (say, the one a paper used) | `pixi run release minor`, then push `main` |
+
+Work in notebooks in VS Code, connected to the cluster with Remote-SSH, with
+the project's `default` pixi environment as kernel. Do not run heavy
+computations on the front-end: put them in the workflow.
+
+## Releases
+
+`pixi run release <major|minor|patch>` checks that `main` is clean, runs
+lint and tests in a fresh clone, and commits the new version in
+`pixi.toml`. Pushing `main` then makes CI tag it and create the GitHub
+release once the tests pass. A release records the exact commit of every
+module and the environment, so the results can be reproduced.
+
+## Template
+
+Made from the [munch-group project template](https://github.com/munch-group/munch-group-project)
+(version in `.copier-answers.yml`). A weekly workflow opens a pull request
+when the template has a new release; files from the template
+(`workflow.py`, `_gwfmodule.py`, `tools/`, `.github/workflows/`) change only
+that way.

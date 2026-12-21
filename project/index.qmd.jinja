@@ -1,0 +1,12 @@
+# [[ project_name ]] {.unnumbered}
+
+[[ description ]]
+
+The analyses are a [gwf](https://gwf.app) workflow made of analysis
+modules (`analyses.yml`, `modules/`), and the notebooks in this book turn
+their results into tables and figures.
+[%- if slides or thesis %]
+
+[% if slides %]- [Slides](slides/index.html)
+[% endif %][% if thesis %]- [Thesis](thesis/index.html) (the PDF is built locally: `pixi run quarto render thesis --to pdf`)
+[% endif %][% endif %]

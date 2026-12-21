@@ -1,0 +1,74 @@
+# Copier template for munch-group analysis projects.
+# Documentation: README.md. Project files: project/.
+
+_min_copier_version: "9.4"
+_subdirectory: project
+_templates_suffix: .jinja
+
+# Square-bracket delimiters, as in munch-group-tool, because project files
+# use {{ }} themselves (GitHub Actions expressions, Quarto shortcodes).
+# Write template variables as [[ name ]] and blocks as [% ... %].
+_envops:
+  block_start_string: "[%"
+  block_end_string: "%]"
+  variable_start_string: "[["
+  variable_end_string: "]]"
+  comment_start_string: "[#"
+  comment_end_string: "#]"
+  keep_trailing_newline: true
+
+project_name:
+  type: str
+  help: GitHub repository name (lowercase letters, digits, hyphens), e.g. baboon-admixture
+  default: "[[ _folder_name ]]"
+  validator: >-
+    [% if not project_name or project_name != project_name | lower
+          or ' ' in project_name or '_' in project_name %]Use lowercase letters, digits and hyphens, e.g. my-project[% endif %]
+
+description:
+  type: str
+  help: One-line description of the project
+  default: ""
+
+author_name:
+  type: str
+  help: Your full name
+
+author_email:
+  type: str
+  help: Your email address
+
+slides:
+  type: bool
+  help: Add a slides/ folder for talks (Quarto reveal.js)?
+  default: false
+
+thesis:
+  type: bool
+  help: Add a thesis/ folder (Quarto manuscript; HTML on the site, PDF built locally)?
+  default: false
+
+_message_after_copy: |
+  Created [[ project_name ]]. Next steps:
+
+    cd [[ _copier_conf.dst_path ]]
+    git init -b main
+    pixi install          # creates pixi.lock, which must be committed
+    pixi run test
+    git add -A && git commit -m "Create [[ project_name ]] from template"
+    gh repo create munch-group/[[ project_name ]] --private --source . --push
+
+  In a walls box: gh repo create munch-group/[[ project_name ]] --private
+  (outside the box), then here:
+
+    git remote add origin https://github.com/munch-group/[[ project_name ]].git
+    walls push --setup https://github.com/munch-group/[[ project_name ]].git
+    walls push main
+
+  Then add analysis modules (pixi run add-module NAME) and list them in
+  analyses.yml; see README.md, "Daily routines".
+
+_message_after_update: |
+  Updated from the template. Resolve any conflict markers, then:
+
+    pixi install && pixi run test

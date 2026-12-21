@@ -1,0 +1,30 @@
+# [[ project_name ]]
+
+[[ description ]] An analysis project made from the munch-group project
+template: a gwf workflow of analysis modules (`analyses.yml`, git
+submodules in `modules/`), notebooks that analyse the results, and a Quarto
+site. README.md lists the layout and the daily commands.
+
+- `analyses.yml`: the workflow. Each section under `modules` uses one
+  module; its settings are documented in the module
+  (`modules/NAME/docs/configuration.qmd`, its `SCHEMA`). `@module:step...`
+  strings refer to outputs of modules listed earlier.
+- Analyses belong in modules, not in this repository: prefer an existing
+  module (the munch-group modules); a new analysis becomes a new module made
+  from munch-group-tool, or, when it is specific to this project, a
+  `<name>_workflow.py` at the root listed with `path: .` (see the
+  munch-group-tool docs, "Use as a submodule").
+- Change a module in its own repository, release it, then move the
+  submodule to the new tag here. Never commit changes inside `modules/`.
+- `workflow.py`, `_gwfmodule.py`, `.gwfconf.json`, `tools/`,
+  `.github/workflows/`: owned by the template; they change only with
+  `copier update` (the weekly template-update pull request).
+- Notebooks: run them with `pixi run notebooks`; Quarto shows saved outputs.
+  Read results from `steps/` with paths relative to `notebooks/`.
+- `pixi run test` checks that analyses.yml defines the workflow; run it,
+  and `pixi run lint`, after changes. `pixi run gwf status` shows what would
+  run. Do not start `gwf run` unless asked.
+- Releases: `pixi run release minor` commits the version; pushing main
+  makes CI tag it. Never edit the version in pixi.toml by hand.
+- In a walls box: push with `walls push main`; `pixi run add-module NAME
+  --from PATH` adds a module from a local checkout.

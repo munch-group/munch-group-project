@@ -1,0 +1,25 @@
+# The project's workflow (`pixi run gwf run` in this folder). Each section
+# under `modules` is one use of an analysis module: a git submodule in
+# modules/, added with `pixi run add-module NAME` (see README.md). The key
+# names the targets and the default output folder, steps/<key>. Each
+# module's settings are in its docs (docs/configuration.qmd) and the
+# analyses.yml it ships as an example.
+#
+# Paths are relative to this folder. After adding or updating modules:
+# pixi run install-envs
+
+# Slurm account for every target (your project's account on the cluster)
+account:
+
+modules: {}
+#  relate:
+#    path: modules/relate
+#    analyses:
+#      - name: chr20
+#        vcf: /path/to/data/chr20.vcf.gz
+#        ...
+#  rfmix:
+#    path: modules/rfmix
+#    analyses:
+#      - name: chr20
+#        query_vcf: "@relate:..."   # outputs of a module listed earlier
