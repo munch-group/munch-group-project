@@ -44,13 +44,13 @@ Slides can embed values computed in Python, like `{python} 6 * 7`.
 
 In Denmark, the workplace interaction is very informal and largely unaffected by seniority and age. 
 
-{{< embed ../notebooks/example.ipynb#doc-sampling echo=false >}}
+{{< embed ../notebooks/example.ipynb#doc-summary echo=false >}}
 
 ## Social norms
 
 ### Neither academic seniority or age affected interaction
 
-{{< embed ../notebooks/example.ipynb#fig-danish-interaction-regressions >}}
+{{< embed ../notebooks/example.ipynb#fig-diversity >}}
 
 <!-- a bug in quarto does not allow successive embeds witout somthing in between (like this) -->
 
@@ -88,7 +88,7 @@ Left column
 :::
 
 ::: {.column width="60%"}
-{{< embed ../notebooks/example.ipynb#fig-danish-interaction-regressions >}}
+{{< embed ../notebooks/example.ipynb#fig-diversity >}}
 :::
 
 ::::
