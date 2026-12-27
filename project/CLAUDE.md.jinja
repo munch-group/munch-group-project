@@ -15,6 +15,10 @@ site. README.md lists the layout and the daily commands.
   from munch-group-tool, or, when it is specific to this project, a
   `<name>_workflow.py` at the root listed with `path: .` (see the
   munch-group-tool docs, "Use as a submodule").
+- A table that decides which targets a module has (e.g. a sample table) can
+  be made by a target listed earlier. gwf is then run twice: a warning says
+  which analyses wait for which target (munch-group-tool docs, "Tables made
+  by the workflow").
 - Change a module in its own repository, release it, then move the
   submodule to the new tag here. Never commit changes inside `modules/`.
 - `workflow.py`, `_gwfmodule.py`, `.gwfconf.json`, `tools/`,

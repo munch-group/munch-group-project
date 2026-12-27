@@ -36,6 +36,7 @@ pixi run test
 |:---|:---|
 | See what the workflow would do, and its state | `pixi run gwf status` |
 | Run it (on the cluster, from the front-end) | `pixi run gwf run` |
+| Continue when gwf warns that an analysis waits for a target | `pixi run gwf run` again, once that target is done |
 | Add an analysis module | `pixi run add-module relate`, then a section in `analyses.yml` |
 | Update a module | `cd modules/NAME && git fetch --tags && git checkout vX.Y.Z`, then `pixi run gwf status` |
 | Add a package to the environment | `pixi add NAME` |
