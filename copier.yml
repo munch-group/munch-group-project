@@ -58,9 +58,12 @@ _message_after_copy: |
     gh repo create munch-group/[[ project_name ]] --private --source . --push
 
   In a walls box: gh repo create munch-group/[[ project_name ]] --private
-  (outside the box), then here:
+  (outside the box), then in this folder, in the box:
 
     git remote add origin https://github.com/munch-group/[[ project_name ]].git
+
+  and outside it:
+
     walls push --setup https://github.com/munch-group/[[ project_name ]].git
     walls push main
 
