@@ -24,8 +24,16 @@ site. README.md lists the layout and the daily commands.
 - `workflow.py`, `_gwfmodule.py`, `.gwfconf.json`, `tools/`,
   `.github/workflows/`: owned by the template; they change only with
   `copier update` (the weekly template-update pull request).
-- Notebooks: run them with `pixi run notebooks`; Quarto shows saved outputs.
-  Read results from `steps/` with paths relative to `notebooks/`.
+- Notebooks named `nb01_*.ipynb`, `nb02_*.ipynb`, ... are part of the
+  workflow: `gwf run` runs them in place, in name order, each after all the
+  earlier ones, and `notebooks` in analyses.yml says what each reads. `pixi
+  run copy-notebooks MODULE ANALYSIS` copies a module's standard notebooks here.
+  Commit edits before `gwf run`, and the new outputs after it. Files for later
+  notebooks go in the folder `files` of the first cell, under `steps/`. See
+  the munch-group-tool docs, "Use as a submodule", "Notebooks".
+- Notebooks named otherwise are run by hand or with `pixi run notebooks`
+  (which runs all of them); their paths are relative to `notebooks/`. Quarto
+  shows saved outputs.
 - `pixi run test` checks that analyses.yml defines the workflow; run it,
   and `pixi run lint`, after changes. `pixi run gwf status` shows what would
   run. Do not start `gwf run` unless asked.

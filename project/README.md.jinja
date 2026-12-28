@@ -40,7 +40,9 @@ pixi run test
 | Add an analysis module | `pixi run add-module relate`, then a section in `analyses.yml` |
 | Update a module | `cd modules/NAME && git fetch --tags && git checkout vX.Y.Z`, then `pixi run gwf status` |
 | Add a package to the environment | `pixi add NAME` |
-| Rerun the notebooks | `pixi run notebooks` |
+| Copy a module's standard notebooks, to edit them | `pixi run copy-notebooks relate chr20` (module, analysis), then commit |
+| Run the notebooks `nb01_*`, `nb02_*`, ... | `pixi run gwf run`, then commit their new outputs |
+| Rerun all notebooks without gwf | `pixi run notebooks` |
 | Render the site | `pixi run docs` (see `_book/index.html`) |
 | Check code | `pixi run lint` (and `pixi run format`), `pixi run test` |
 | Commit | `git add ...` then `pixi run commit` (a message written by Claude) or `git commit` |
@@ -50,6 +52,21 @@ pixi run test
 Work in notebooks in VS Code, connected to the cluster with Remote-SSH, with
 the project's `default` pixi environment as kernel. Do not run heavy
 computations on the front-end: put them in the workflow.
+
+### Notebooks in the workflow
+
+`gwf run` runs the notebooks named `nb01_<name>.ipynb`, `nb02_<name>.ipynb`,
+... in place, in name order. A notebook runs again when its code, what it
+reads or an earlier notebook changed. Each needs an entry under `notebooks`
+in `analyses.yml` saying what it reads; `{}` if only the earlier notebooks.
+Other notebooks are yours to run.
+
+Commit your edits, run gwf, reload the notebook in your editor, and commit it
+again with its outputs. A job never overwrites code you changed meanwhile: it
+fails instead. A notebook that fails is in
+`steps/notebooks/<name>.failed.ipynb`, up to the error. Files for later
+notebooks belong in the folder `files` that a copied notebook's first cell
+sets, under `steps/`.
 
 ## Releases
 

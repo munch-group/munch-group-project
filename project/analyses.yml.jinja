@@ -23,3 +23,12 @@ modules: {}
 #    analyses:
 #      - name: chr20
 #        query_vcf: "@relate:..."   # outputs of a module listed earlier
+
+# The project's notebooks/nb01_*.ipynb, nb02_*.ipynb, ... run in place, in
+# name order, and each needs an entry here saying what it reads. `pixi run
+# copy-notebooks MODULE ANALYSIS` copies a module's standard ones and adds it.
+notebooks: {}
+#  nb01_relate_NAME.ipynb: {like: relate/chr20/nb01_NAME}
+#  nb02_mine.ipynb:
+#    inputs: {tracts: "@rfmix:..."}   # added to the notebook's `inputs`
+#  nb03_figures.ipynb: {}             # needs only the earlier notebooks

@@ -11,13 +11,13 @@ that. Give the commands instead.
 
 - A project is a parent project in munch-group-tool's sense: analyses.yml
   lists modules (git submodules in modules/), and `workflow.py`,
-  `_gwfmodule.py`, `.gwfconf.json` are munch-group-tool's files, copied
+  `_gwfmodule.py`, `.gwfconf.json`, `tools/run_notebook.py` are munch-group-tool's files, copied
   unchanged. So are the release scripts, `git-commit.sh`, `ruff.toml` and
   `template-update.yml` (see munch-group-tool's CLAUDE.md, "Shared with the
   other munch-group templates"). Change shared files in munch-group-tool
   and copy them here; Template CI's shared-files job compares them with
   munch-group-tool's main.
-- Project-only files: `tools/add-module.sh`, `tools/run-notebooks.sh`,
+- Project-only files: `tools/add-module.sh`, `tools/copy_notebooks.py`, `tools/run-notebooks.sh`,
   `test/test_workflow.py`, the Quarto book (`_quarto.yml.jinja`, notebooks),
   and the optional `slides/` and `thesis/` (+ `filters/`), made by the
   copier questions `slides` and `thesis` through their folder names.
