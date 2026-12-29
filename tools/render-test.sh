@@ -46,6 +46,7 @@ pixi run add-module demo-module --from "$out/demo-module"
 [ "$(git -C modules/demo-module describe --tags)" = v0.1.0 ] || fail "add-module did not check out the newest release"
 grep -q "url = https://github.com/munch-group/demo-module.git" .gitmodules || fail ".gitmodules does not record the GitHub URL"
 mkdir -p data && cp modules/demo-module/data/example.fa data/
+printf 'ID\tsex\na\tF\nb\tM\n' > data/samples.tsv
 cat > analyses.yml <<'YAML'
 account:
 modules:
@@ -53,6 +54,7 @@ modules:
     path: modules/demo-module
     analyses:
       - {name: genome, fasta: data/example.fa}
+sample_table: {path: data/samples.tsv, columns: {sample: ID}}
 notebooks: {}  # a comment
 YAML
 pixi run test
@@ -89,6 +91,7 @@ run_gwf() { pixi run bash .gwf/smoke-run.sh 300 > .gwf/run.log 2>&1 || { cat .gw
 ran() { stat -c %Y.%y "steps/notebooks/$1.done"; }
 run_gwf
 grep -q "chromosomes: [0-9]*: seq1" notebooks/nb01_gc_summary.ipynb || fail "the notebook was not run in place"
+grep -q "sample_table: 2 samples" notebooks/nb01_gc_summary.ipynb || fail "the notebook did not get the sample table"
 grep -q 'rows [1-9][0-9]* 0.5' notebooks/nb02_mine.ipynb || fail "the second notebook did not read the first one's file"
 [ -n "$(git status --porcelain)" ] || fail "no new outputs to commit"
 one=$(ran nb01_gc_summary) two=$(ran nb02_mine)

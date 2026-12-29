@@ -68,6 +68,13 @@ fails instead. A notebook that fails is in
 notebooks belong in the folder `files` that a copied notebook's first cell
 sets, under `steps/`.
 
+### One sample table for all notebooks
+
+Give `sample_table` in `analyses.yml` the path of a tab-separated file with a
+row per sample (`sample`, `population`, `sex` and any other columns). The
+modules' `nb01_summary` notebooks, and copies of them, add its columns to their
+`samples` table. When it changes, notebooks run again, but not the analyses.
+
 ## Releases
 
 `pixi run release <major|minor|patch>` checks that `main` is clean, runs
