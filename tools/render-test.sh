@@ -68,14 +68,14 @@ if pixi run copy-notebooks gc 2>/dev/null; then fail "copied the same notebooks 
 pixi run python - <<'PY'
 import json
 from pathlib import Path
-first = Path("notebooks/nb01_gc_example.ipynb")
+first = Path("notebooks/nb01_gc_summary.ipynb")
 nb = json.loads(first.read_text())
 def add(nb, i, source):
     nb["cells"].append({"cell_type": "code", "id": i, "metadata": {}, "outputs": [],
                         "execution_count": None, "source": source.splitlines(True)})
-add(nb, "w", "summary.to_csv(files / 'table.tsv', sep='\\t')")
+add(nb, "w", "pd.read_csv(inputs['summary'], sep='\\t').to_csv(files / 'table.tsv', sep='\\t')")
 first.write_text(json.dumps(nb, indent=1))
-start = "".join(nb["cells"][1]["source"]).replace("nb01_gc_example", "nb02_mine")
+start = "".join(nb["cells"][1]["source"]).replace("nb01_gc_summary", "nb02_mine")
 nb["cells"] = nb["cells"][:1]
 add(nb, "p", start)
 add(nb, "r", "print('rows', len((files / 'table.tsv').read_text().split('\\n')) - 2, config['cutoff'])")
@@ -88,25 +88,25 @@ mkdir -p .gwf && cp modules/demo-module/tools/smoke-run.sh .gwf/   # .gwf is ign
 run_gwf() { pixi run bash .gwf/smoke-run.sh 300 > .gwf/run.log 2>&1 || { cat .gwf/run.log; fail "gwf run"; }; }
 ran() { stat -c %Y.%y "steps/notebooks/$1.done"; }
 run_gwf
-grep -q '"image/png"' notebooks/nb01_gc_example.ipynb || fail "the notebook was not run in place"
+grep -q "chromosomes: [0-9]*: seq1" notebooks/nb01_gc_summary.ipynb || fail "the notebook was not run in place"
 grep -q 'rows [1-9][0-9]* 0.5' notebooks/nb02_mine.ipynb || fail "the second notebook did not read the first one's file"
 [ -n "$(git status --porcelain)" ] || fail "no new outputs to commit"
-one=$(ran nb01_gc_example) two=$(ran nb02_mine)
+one=$(ran nb01_gc_summary) two=$(ran nb02_mine)
 run_gwf   # not refused, although the outputs are not committed
-[ "$one$two" = "$(ran nb01_gc_example)$(ran nb02_mine)" ] || fail "notebooks ran again for no reason"
+[ "$one$two" = "$(ran nb01_gc_summary)$(ran nb02_mine)" ] || fail "notebooks ran again for no reason"
 edit() { sed -i "s/$2/$3/" "notebooks/$1.ipynb"; }
 edit nb02_mine "print('rows'" "print('lines and rows'"
 if pixi run bash .gwf/smoke-run.sh 300 > .gwf/run.log 2>&1; then fail "an uncommitted edit was not refused"; fi
 grep -q "uncommitted changes" .gwf/run.log || fail "refused for another reason than the edit"
 git_ commit -qam "Edit the second"
 run_gwf
-[ "$one" = "$(ran nb01_gc_example)" ] || fail "editing the second notebook reran the first"
+[ "$one" = "$(ran nb01_gc_summary)" ] || fail "editing the second notebook reran the first"
 [ "$two" != "$(ran nb02_mine)" ] || fail "editing the second notebook did not rerun it"
 two=$(ran nb02_mine)
-edit nb01_gc_example "GC content" "GC"
+edit nb01_gc_summary '\[:30\]' '[:1]'   # chromosomes to show
 git_ commit -qam "Edit the first"
 run_gwf
-[ "$one" != "$(ran nb01_gc_example)" ] || fail "editing the first notebook did not rerun it"
+[ "$one" != "$(ran nb01_gc_summary)" ] || fail "editing the first notebook did not rerun it"
 [ "$two" != "$(ran nb02_mine)" ] || fail "editing the first notebook did not rerun the second"
 git_ commit -qam "New outputs"
 
