@@ -11,7 +11,7 @@ that. Give the commands instead.
 
 - A project is a parent project in munch-group-tool's sense: analyses.yml
   lists modules (git submodules in modules/), and `workflow.py`,
-  `_gwfmodule.py`, `.gwfconf.json`, `tools/run_notebook.py` are munch-group-tool's files, copied
+  `_gwfmodule.py`, `.gwfconf.json`, `tools/run_notebook.py`, `tools/gwf2dot.py` are munch-group-tool's files, copied
   unchanged. So are the release scripts, `git-commit.sh`, `ruff.toml` and
   `template-update.yml` (see munch-group-tool's CLAUDE.md, "Shared with the
   other munch-group templates"). Change shared files in munch-group-tool

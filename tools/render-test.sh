@@ -114,10 +114,15 @@ run_gwf
 git_ commit -qam "New outputs"
 
 echo "== site"
+pixi run graph
+grep -q '"gc/notebooks" \[label="notebooks"\]' _workflow.qmd && grep -q '"gc/summary" -> "notebooks/nb01_gc_summary"' _workflow.qmd \
+  || { cat _workflow.qmd; fail "the graph does not show the workflow"; }
+git_ add _workflow.qmd && git_ commit -qm "Draw the workflow"
 pixi run docs
 for f in _book/index.html _book/notebooks/example.html _book/slides/index.html _book/thesis/index.html; do
   [ -f "$f" ] || fail "$f was not rendered"
 done
+grep -q "<title>gc/summary</title>" _book/index.html || fail "the front page does not show the graph"
 grep -q "actions/deploy-pages" .github/workflows/quarto-publish.yml || fail "the site is not deployed from Actions"
 
 echo "== release scripts"

@@ -1,0 +1,11 @@
+```{dot}
+//| fig-width: 6.5
+//| fig-height: 0.50
+digraph workflow {
+  // Made by tools/gwf2dot.py (pixi run graph): do not edit.
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, color="#adb5bd"];
+  node [shape=box, style="rounded,filled", fillcolor="#f1f3f5", color="#868e96", fontname="Helvetica", fontsize=11, height=0.35];
+  edge [color="#495057", arrowsize=0.7];
+  "no analyses yet";
+}
+```

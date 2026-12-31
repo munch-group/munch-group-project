@@ -48,7 +48,7 @@ jobs:
           status=0
           for f in tools/release.sh tools/release-check.sh tools/publish-release.sh \
                    tools/git-commit.sh .github/workflows/template-update.yml \
-                   workflow.py _gwfmodule.py tools/run_notebook.py \
+                   workflow.py _gwfmodule.py tools/run_notebook.py tools/gwf2dot.py \
                    .gwfconf.json ruff.toml; do
             curl -fsSL "https://raw.githubusercontent.com/munch-group/munch-group-tool/main/project/$f" -o theirs
             if ! diff -u theirs "project/$f"; then

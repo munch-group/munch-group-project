@@ -5,6 +5,10 @@ _min_copier_version: "9.4"
 _subdirectory: project
 _templates_suffix: .jinja
 
+# The project's own from the start: `pixi run graph` makes it.
+_skip_if_exists:
+  - _workflow.qmd
+
 # Square-bracket delimiters, as in munch-group-tool, because project files
 # use {{ }} themselves (GitHub Actions expressions, Quarto shortcodes).
 # Write template variables as [[ name ]] and blocks as [% ... %].

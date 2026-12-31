@@ -43,6 +43,7 @@ pixi run test
 | Copy a module's standard notebooks, to edit them | `pixi run copy-notebooks relate chr20` (module, analysis), then commit |
 | Run the notebooks `nb01_*`, `nb02_*`, ... | `pixi run gwf run`, then commit their new outputs |
 | Rerun all notebooks without gwf | `pixi run notebooks` |
+| Update the workflow's graph on the site | `pixi run graph`, then commit `_workflow.qmd` |
 | Render the site | `pixi run docs` (see `_book/index.html`) |
 | Check code | `pixi run lint` (and `pixi run format`), `pixi run test` |
 | Commit | `git add ...` then `pixi run commit` (a message written by Claude) or `git commit` |

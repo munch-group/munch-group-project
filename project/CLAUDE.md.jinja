@@ -24,6 +24,9 @@ site. README.md lists the layout and the daily commands.
 - `workflow.py`, `_gwfmodule.py`, `.gwfconf.json`, `tools/`,
   `.github/workflows/`: owned by the template; they change only with
   `copier update` (the weekly template-update pull request).
+- `_workflow.qmd`: the workflow's graph on the site's front page. Run `pixi run
+  graph` after changing analyses.yml or a module, and commit it. It is not made
+  in CI, which lacks the tables that analyses wait for.
 - Notebooks named `nb01_*.ipynb`, `nb02_*.ipynb`, ... are part of the
   workflow: `gwf run` runs them in place, in name order, each after all the
   earlier ones, and `notebooks` in analyses.yml says what each reads. `pixi

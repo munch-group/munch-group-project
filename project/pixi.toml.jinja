@@ -42,5 +42,6 @@ commit = { cmd = "bash tools/git-commit.sh", description = "Commit the staged ch
 add-module = { cmd = "bash tools/add-module.sh", description = "Add an analysis module as a git submodule in modules/ (pixi run add-module relate; see tools/add-module.sh --help)" }
 copy-notebooks = { cmd = "python tools/copy_notebooks.py", description = "Copy a module's standard notebooks to notebooks/, to edit them; gwf then runs the copies in place (pixi run copy-notebooks relate chr20)" }
 install-envs = { cmd = "python _gwfmodule.py install-envs", description = "Install the tool environments of the modules in analyses.yml" }
+graph = { cmd = "python tools/gwf2dot.py --output _workflow.qmd", description = "Draw the workflow in analyses.yml as a graph, for the front page of the site; commit it" }
 release-check = { cmd = "bash tools/release-check.sh lint test", description = "Before a release: clean tree, current pixi.lock, lint and tests, in a fresh clone" }
 release = { cmd = "bash tools/release.sh", description = "Release a version (say, the one a paper used): checks, then commits it in pixi.toml; pushing main makes CI tag it (pixi run release minor; see tools/release.sh --help)" }

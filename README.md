@@ -188,6 +188,7 @@ release minor`).
 
 `project/tools/release.sh`, `release-check.sh`, `publish-release.sh`,
 `git-commit.sh`, `.github/workflows/template-update.yml`, `ruff.toml`, and
-the gwf files `workflow.py`, `_gwfmodule.py` and `.gwfconf.json` are copies
+the gwf files `workflow.py`, `_gwfmodule.py`, `.gwfconf.json`,
+`tools/run_notebook.py` and `tools/gwf2dot.py` are copies
 of munch-group-tool's; change them there and copy them here (Template CI's
 `shared-files` job fails until they match).

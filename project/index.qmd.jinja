@@ -5,6 +5,11 @@
 The analyses are a [gwf](https://gwf.app) workflow made of analysis
 modules (`analyses.yml`, `modules/`), and the notebooks in this book turn
 their results into tables and figures.
+
+{{< include _workflow.qmd >}}
+
+Each box is a step, with its number of jobs when there are several, and each
+arrow goes from a step to one that uses its results.
 [%- if slides or thesis %]
 
 [% if slides %]- [Slides](slides/index.html)
