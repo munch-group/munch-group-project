@@ -123,6 +123,7 @@ for f in _book/index.html _book/notebooks/example.html _book/slides/index.html _
   [ -f "$f" ] || fail "$f was not rendered"
 done
 grep -q "<title>gc/summary</title>" _book/index.html || fail "the front page does not show the graph"
+test -z "$(git status --porcelain)" || { git status; git diff; fail "rendering the site made the project dirty"; }
 grep -q "actions/deploy-pages" .github/workflows/quarto-publish.yml || fail "the site is not deployed from Actions"
 
 echo "== release scripts"

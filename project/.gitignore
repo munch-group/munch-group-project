@@ -18,8 +18,10 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-# Quarto
+# Quarto. It adds /.quarto/ and **/*.quarto_ipynb itself when they are missing,
+# here and in slides/ and thesis/, which would make the repository dirty.
 .quarto/
+/.quarto/
 _book/
 _freeze/
 **/*.quarto_ipynb
